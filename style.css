@@ -1,0 +1,457 @@
+/* --- General Reset & Base --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #c5e7e7;
+  color: #333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 1rem;
+  overflow-x: hidden;
+}
+
+/* --- Full-screen BINGO splatter background (behind everything) --- */
+#bingo-wall {
+  position: fixed;
+  inset: 0;
+  z-index: 0;                 /* behind app UI */
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(1200px 800px at 50% 40%, #eaf6fa 0%, #d9f1f3 40%, #c5e7e7 100%);
+}
+
+#bingo-wall .word {
+  position: absolute;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  mix-blend-mode: multiply;
+  opacity: 0.32;
+  transform-origin: center;
+  white-space: nowrap;
+  user-select: none;
+  font-size: 36px;
+}
+
+/* Color palette for the words */
+:root {
+  --p1:#ef476f; --p2:#ffd166; --p3:#06d6a0; --p4:#118ab2; --p5:#8a5cf6;
+  --p6:#ff8fab; --p7:#f7b801; --p8:#00b4d8; --p9:#6a994e; --p10:#ef7b45;
+}
+
+/* Opacity variation */
+#bingo-wall .word:nth-child(odd)  { opacity: 0.36; }
+#bingo-wall .word:nth-child(3n)   { opacity: 0.30; }
+#bingo-wall .word:nth-child(5n)   { opacity: 0.38; }
+
+/* Rotation + scale + color variation */
+#bingo-wall .word:nth-child(10n+1) { color: var(--p1);  transform: rotate(-24deg) scale(1.4); }
+#bingo-wall .word:nth-child(10n+2) { color: var(--p2);  transform: rotate(12deg)  scale(1.1); }
+#bingo-wall .word:nth-child(10n+3) { color: var(--p3);  transform: rotate(33deg)  scale(1.6); }
+#bingo-wall .word:nth-child(10n+4) { color: var(--p4);  transform: rotate(-8deg)  scale(1.3); }
+#bingo-wall .word:nth-child(10n+5) { color: var(--p5);  transform: rotate(22deg)  scale(1.8); }
+#bingo-wall .word:nth-child(10n+6) { color: var(--p6);  transform: rotate(-35deg) scale(1.2); }
+#bingo-wall .word:nth-child(10n+7) { color: var(--p7);  transform: rotate(6deg)   scale(1.5); }
+#bingo-wall .word:nth-child(10n+8) { color: var(--p8);  transform: rotate(-16deg) scale(1.1); }
+#bingo-wall .word:nth-child(10n+9) { color: var(--p9);  transform: rotate(28deg)  scale(1.7); }
+#bingo-wall .word:nth-child(10n)   { color: var(--p10); transform: rotate(-30deg) scale(1.3); }
+
+/* Scatter positions across the viewport (1–25) */
+#bingo-wall .word:nth-child(1)  { left: 6vw;  top: 6vh;  }
+#bingo-wall .word:nth-child(2)  { left: 22vw; top: 8vh;  }
+#bingo-wall .word:nth-child(3)  { left: 40vw; top: 5vh;  }
+#bingo-wall .word:nth-child(4)  { left: 66vw; top: 7vh;  }
+#bingo-wall .word:nth-child(5)  { left: 82vw; top: 9vh;  }
+#bingo-wall .word:nth-child(6)  { left: 4vw;  top: 20vh; }
+#bingo-wall .word:nth-child(7)  { left: 18vw; top: 22vh; }
+#bingo-wall .word:nth-child(8)  { left: 34vw; top: 24vh; }
+#bingo-wall .word:nth-child(9)  { left: 56vw; top: 19vh; }
+#bingo-wall .word:nth-child(10) { left: 78vw; top: 21vh; }
+#bingo-wall .word:nth-child(11) { left: 8vw;  top: 34vh; }
+#bingo-wall .word:nth-child(12) { left: 24vw; top: 32vh; }
+#bingo-wall .word:nth-child(13) { left: 44vw; top: 35vh; }
+#bingo-wall .word:nth-child(14) { left: 64vw; top: 33vh; }
+#bingo-wall .word:nth-child(15) { left: 86vw; top: 36vh; }
+#bingo-wall .word:nth-child(16) { left: 2vw;  top: 50vh; }
+#bingo-wall .word:nth-child(17) { left: 16vw; top: 48vh; }
+#bingo-wall .word:nth-child(18) { left: 36vw; top: 52vh; }
+#bingo-wall .word:nth-child(19) { left: 58vw; top: 49vh; }
+#bingo-wall .word:nth-child(20) { left: 80vw; top: 51vh; }
+#bingo-wall .word:nth-child(21) { left: 10vw; top: 66vh; }
+#bingo-wall .word:nth-child(22) { left: 28vw; top: 62vh; }
+#bingo-wall .word:nth-child(23) { left: 46vw; top: 68vh; }
+#bingo-wall .word:nth-child(24) { left: 68vw; top: 63vh; }
+#bingo-wall .word:nth-child(25) { left: 88vw; top: 67vh; }
+
+/* 26–50 secondary layer */
+#bingo-wall .word:nth-child(n+26):nth-child(-n+50) {
+  font-size: 28px;
+  opacity: 0.18;
+}
+#bingo-wall .word:nth-child(26) { left: 14vw; top: 12vh; }
+#bingo-wall .word:nth-child(27) { left: 30vw; top: 16vh; }
+#bingo-wall .word:nth-child(28) { left: 50vw; top: 14vh; }
+#bingo-wall .word:nth-child(29) { left: 72vw; top: 12vh; }
+#bingo-wall .word:nth-child(30) { left: 90vw; top: 15vh; }
+#bingo-wall .word:nth-child(31) { left: 12vw; top: 28vh; }
+#bingo-wall .word:nth-child(32) { left: 26vw; top: 26vh; }
+#bingo-wall .word:nth-child(33) { left: 48vw; top: 29vh; }
+#bingo-wall .word:nth-child(34) { left: 70vw; top: 27vh; }
+#bingo-wall .word:nth-child(35) { left: 92vw; top: 30vh; }
+#bingo-wall .word:nth-child(36) { left: 6vw;  top: 44vh; }
+#bingo-wall .word:nth-child(37) { left: 22vw; top: 46vh; }
+#bingo-wall .word:nth-child(38) { left: 42vw; top: 47vh; }
+#bingo-wall .word:nth-child(39) { left: 62vw; top: 45vh; }
+#bingo-wall .word:nth-child(40) { left: 84vw; top: 48vh; }
+#bingo-wall .word:nth-child(41) { left: 8vw;  top: 60vh; }
+#bingo-wall .word:nth-child(42) { left: 24vw; top: 58vh; }
+#bingo-wall .word:nth-child(43) { left: 44vw; top: 61vh; }
+#bingo-wall .word:nth-child(44) { left: 66vw; top: 59vh; }
+#bingo-wall .word:nth-child(45) { left: 88vw; top: 62vh; }
+#bingo-wall .word:nth-child(46) { left: 4vw;  top: 76vh; }
+#bingo-wall .word:nth-child(47) { left: 18vw; top: 72vh; }
+#bingo-wall .word:nth-child(48) { left: 38vw; top: 75vh; }
+#bingo-wall .word:nth-child(49) { left: 60vw; top: 73vh; }
+#bingo-wall .word:nth-child(50) { left: 82vw; top: 77vh; }
+
+/* 51–60 light accents */
+#bingo-wall .word:nth-child(n+51) {
+  font-size: 22px;
+  opacity: 0.14;
+}
+#bingo-wall .word:nth-child(51) { left: 15vw; top: 6vh; }
+#bingo-wall .word:nth-child(52) { left: 36vw; top: 9vh; }
+#bingo-wall .word:nth-child(53) { left: 58vw; top: 8vh; }
+#bingo-wall .word:nth-child(54) { left: 76vw; top: 10vh; }
+#bingo-wall .word:nth-child(55) { left: 94vw; top: 9vh; }
+#bingo-wall .word:nth-child(56) { left: 20vw; top: 84vh; }
+#bingo-wall .word:nth-child(57) { left: 40vw; top: 86vh; }
+#bingo-wall .word:nth-child(58) { left: 62vw; top: 83vh; }
+#bingo-wall .word:nth-child(59) { left: 82vw; top: 85vh; }
+#bingo-wall .word:nth-child(60) { left: 4vw;  top: 82vh; }
+
+/* --- App Screens & Containers --- */
+.screen {
+  width: 100%;
+  display: none;
+  position: relative;
+  z-index: 2;  /* above background */
+}
+
+.screen.active {
+  display: block;
+}
+
+/* Transparent game container (so background is visible during gameplay) */
+.container {
+  width: 100%;
+  max-width: 1000px; /* compact to avoid any horizontal scroll */
+  margin: 0 auto;
+  background-color: transparent;    /* was #a4d8e7 */
+  border-radius: 16px;
+  box-shadow: none;                 /* remove heavy panel shadow */
+  padding: 1.5rem;
+  position: relative;
+  z-index: 3; /* above wall */
+}
+
+/* --- Buttons --- */
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  background-color: #007bff;
+  color: white;
+  transition: background-color 0.2s;
+}
+
+.btn:hover:not(:disabled) {
+  background-color: #0056b3;
+}
+
+.btn:disabled {
+  background-color: #cce5ff;
+  color: #80a9d4;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background-color: #5b86ac;
+}
+
+.btn-secondary:hover {
+  background-color: #5a6268;
+}
+
+/* --- Setup Screen --- */
+#setup-screen {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+#setup-screen .container {
+  max-width: 400px;
+  text-align: center;
+  background: rgba(131, 184, 180, 0.92); /* readable over the splatter */
+  backdrop-filter: blur(2px);
+  border: 2px solid #21374e;
+  border-radius: 16px;
+}
+
+#setup-screen h1 {
+  font-size: 2.2rem;
+  color: #0056b3;
+  margin-bottom: 1.5rem;
+}
+
+#setup-screen label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+#setup-screen input {
+  width: 100%;
+  padding: 10px;
+  font-size: 1rem;
+  border: 1px solid #140707;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+#setup-screen .btn {
+  width: 100%;
+}
+
+/* --- Game Screen --- */
+#game-screen header {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+#game-screen h2 {
+  font-size: 1.8rem;
+  color: #0056b3;
+  margin-bottom: 1rem;
+}
+
+.info-bar {
+  font-size: 1.2rem; /* prominent current number row */
+  font-weight: 600;
+  color: #0056b3;
+  background-color: rgba(233, 236, 239, 0.85); /* slight transparency */
+  backdrop-filter: blur(2px);
+  padding: 0.75rem;
+  border-radius: 8px;
+}
+
+#called-number {
+  font-size: 1.5rem; /* highlighted number */
+  color: #23b107;
+}
+
+/* Cards layout: fully responsive, no horizontal scroll */
+#bingo-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+/* Card */
+.bingo-card {
+  flex: 1 1 220px;     /* grow, shrink, base width */
+  max-width: 280px;    /* keep compact to fit better */
+  background-color: rgba(176, 205, 233, 0.92); /* slightly translucent card */
+  border: 1px solid rgba(81, 133, 185, 0.9);
+  border-radius: 12px;
+  padding: 0.75rem;
+}
+
+.bingo-card h3 {
+  text-align: center;
+  margin-bottom: 0.75rem;
+  font-size: 1.1rem;
+  color: #0b1622;
+}
+
+/* Grid */
+.bingo-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.4rem;
+}
+
+.cell {
+  width: 100%;
+  aspect-ratio: 1 / 1;        /* perfect squares */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1rem;
+  font-weight: 600;
+  background-color: #e9ecef;
+  border-radius: 6px;
+  color: #495057;
+}
+
+.cell.marked {
+  background-color: #1b2fe2;
+  color: #0f1718; /* high contrast text on marked cells */
+}
+
+/* Bingo letters row */
+.bingo-letters {
+  display: flex;
+  justify-content: space-evenly;
+  margin-top: 0.75rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.bingo-letters span {
+  color: #889caf;
+  display: inline-block;
+  transform: scale(1);
+  transition: transform 220ms ease, color 220ms ease;
+}
+
+/* Pop/bounce animation for completed B I N G O letters */
+@keyframes bingo-pop {
+  0%   { transform: scale(0.70); opacity: 0; }
+  60%  { transform: scale(1.35); opacity: 1; }
+  100% { transform: scale(1.25); }
+}
+
+/* Completed letter: pop and remain larger */
+.bingo-letters span.completed {
+  color: #010211;
+  transform: scale(1.25);            /* persist bigger after completion */
+  animation: bingo-pop 420ms ease-out;
+  will-change: transform, opacity;
+}
+
+/* Optional: slight cascade when multiple letters complete at once */
+.bingo-letters span.completed:nth-child(2) { animation-delay: 60ms; }
+.bingo-letters span.completed:nth-child(3) { animation-delay: 120ms; }
+.bingo-letters span.completed:nth-child(4) { animation-delay: 180ms; }
+.bingo-letters span.completed:nth-child(5) { animation-delay: 240ms; }
+
+/* Footer */
+#game-screen footer {
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+#footer-controls {
+  min-height: 80px; /* reserves space so winner message swaps without layout shift */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#generate-number {
+  font-size: 1.2rem;
+  padding: 12px 30px;
+}
+
+#winner-message {
+  padding: 1rem;
+  background-color: #d4edda;
+  border-radius: 8px;
+  max-width: 350px;
+  width: 100%;
+}
+
+#winner-message p {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #23b107;
+  margin-bottom: 1rem;
+}
+
+/* CSS-only confetti overlay */
+.confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 9999;
+}
+
+.confetti.hidden { display: none; }
+.confetti.show   { display: block; }
+
+.confetti .piece {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 8px;
+  height: 14px;
+  background: hsl(var(--hue, 200), 80%, 60%);
+  opacity: 0;
+  transform: translateX(var(--x, 0)) translateY(-100px) rotate(0deg) scale(1);
+  animation: confetti-fall var(--dur, 1400ms) ease-out forwards;
+  border-radius: 2px;
+}
+
+.confetti .piece:nth-child(5n+1) { --hue: 10;  --x: -46vw; --dur: 1200ms; }
+.confetti .piece:nth-child(5n+2) { --hue: 45;  --x: -22vw; --dur: 1500ms; }
+.confetti .piece:nth-child(5n+3) { --hue: 140; --x:  18vw; --dur: 1350ms; }
+.confetti .piece:nth-child(5n+4) { --hue: 200; --x:  40vw; --dur: 1600ms; }
+.confetti .piece:nth-child(5n)   { --hue: 285; --x: -34vw; --dur: 1450ms; }
+
+.confetti .piece:nth-child(3n)   { width: 6px;  height: 12px;  border-radius: 50%; }
+.confetti .piece:nth-child(4n)   { width: 10px; height: 16px; }
+.confetti .piece:nth-child(7n)   { --x: 28vw; }
+.confetti .piece:nth-child(9n)   { --x: -28vw; }
+.confetti .piece:nth-child(11n)  { --hue: 330; }
+.confetti .piece:nth-child(13n)  { --hue: 95; }
+.confetti .piece:nth-child(17n)  { --dur: 1700ms; }
+
+/* Alternate fall directions to simulate drift */
+.confetti .piece:nth-child(2n)   { animation-name: confetti-fall-left; }
+.confetti .piece:nth-child(2n+1) { animation-name: confetti-fall-right; }
+
+@keyframes confetti-fall-left {
+  0%   { opacity: 0; transform: translateX(var(--x)) translateY(-120px) rotate(0deg) scale(1); }
+  10%  { opacity: 1; }
+  100% { opacity: 1; transform: translateX(calc(var(--x) - 12vw)) translateY(110vh) rotate(720deg) scale(1); }
+}
+
+@keyframes confetti-fall-right {
+  0%   { opacity: 0; transform: translateX(var(--x)) translateY(-120px) rotate(0deg) scale(1); }
+  10%  { opacity: 1; }
+  100% { opacity: 1; transform: translateX(calc(var(--x) + 12vw)) translateY(110vh) rotate(720deg) scale(1); }
+}
+
+/* Auto-show confetti when winner panel becomes visible (no JS change needed) */
+#winner-message:not(.hidden) ~ #confetti-overlay,
+#winner-message:not(.hidden) ~ .confetti {
+  display: block;
+}
+
+/* Utilities */
+.hidden { display: none; }
+
+/* Responsive tweaks */
+@media (max-width: 430px) {
+  .container { padding: 1rem; }
+  #generate-number { width: 100%; }
+}

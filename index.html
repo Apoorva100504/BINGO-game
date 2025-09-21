@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bingo Game</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div id="bingo-wall" aria-hidden="true"></div>
+    <script>
+        // Inject 60 spans with the word "BINGO" to avoid manual markup
+        (function(){
+            var wall = document.getElementById('bingo-wall');
+            var frag = document.createDocumentFragment();
+            for (var i=0;i<60;i++){
+            var s = document.createElement('span');
+            s.className = 'word';
+            s.textContent = 'BINGO';
+            frag.appendChild(s);
+            }
+            wall.appendChild(frag);
+        })();
+    </script>
+
+    <!-- Setup Screen -->
+    <div id="setup-screen" class="screen active">
+        <div class="container">
+            <h1>Bingo Game</h1>
+            <label for="player-count">How many players?</label>
+            <input type="number" id="player-count" min="1" max="6" value="2" />
+            <button id="start-game" class="btn">Start Game</button>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+    <div class="container">
+        <header>
+        <h2>Bingo Game</h2>
+        <div class="info-bar">
+            <p>Current Number: <span id="called-number">-</span></p>
+        </div>
+        </header>
+
+        <main id="bingo-cards"></main>
+
+        <footer>
+        <div id="footer-controls">
+            <button id="generate-number" class="btn">Generate Number</button>
+            <div id="winner-message" class="hidden">
+            <p id="winner-text"></p>
+            <button id="new-game" class="btn btn-secondary">New Game</button>
+            </div>
+        </div>
+        </footer>
+
+        <!-- Confetti overlay must be after winner-message to be auto-shown by CSS -->
+        <div id="confetti-overlay" class="confetti hidden" aria-hidden="true">
+        <!-- duplicate this line ~15 times for ~150 pieces -->
+        <span class="piece"></span><span class="piece"></span><span class="piece"></span><span class="piece"></span><span class="piece"></span>
+        <span class="piece"></span><span class="piece"></span><span class="piece"></span><span class="piece"></span><span class="piece"></span>
+        </div>
+    </div>
+    </div>
+
+
+    <script src="app.js"></script>
+</body>
+</html>
